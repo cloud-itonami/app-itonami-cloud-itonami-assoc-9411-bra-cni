@@ -1,5 +1,3 @@
-export { publishRegulatoryRule } from './actions/publishRegulatoryRule.js';
-export { recordEnforcementAction } from './actions/recordEnforcementAction.js';
-export { registerMemberEntity } from './actions/registerMemberEntity.js';
-export { resolveEnforcement } from './actions/resolveEnforcement.js';
-export { verifyFederationAlignment } from './actions/verifyFederationAlignment.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

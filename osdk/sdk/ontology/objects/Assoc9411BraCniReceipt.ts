@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
-import type { EnforcementRecord } from './EnforcementRecord.js';
+import type { Assoc9411BraCniSchemeEntry } from './Assoc9411BraCniSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MemberEntity {
+export namespace Assoc9411BraCniReceipt {
   export type PropertyKeys =
-    | 'cnpj'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'joinedDate'
-    | 'legalName'
-    | 'membershipTier'
-    | 'sectorCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly enforcementRecords: EnforcementRecord.ObjectSet;
-    readonly obligations: ComplianceObligation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411BraCniSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Cnpj'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cnpj: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace MemberEntity {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace MemberEntity {
     /**
      *   property status: active
      *
-     *   display name: 'JoinedDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly joinedDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'ReceiptId'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly membershipTier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectorCode'
+     *   display name: 'RootCid'
      */
-    readonly sectorCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace MemberEntity {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MemberEntity, MemberEntity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411BraCniReceipt, Assoc9411BraCniReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberEntity.Props = keyof MemberEntity.Props,
-  > = $Osdk.Instance<MemberEntity, OPTIONS, K>;
+    K extends keyof Assoc9411BraCniReceipt.Props = keyof Assoc9411BraCniReceipt.Props,
+  > = $Osdk.Instance<Assoc9411BraCniReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberEntity.Props = keyof MemberEntity.Props,
+    K extends keyof Assoc9411BraCniReceipt.Props = keyof Assoc9411BraCniReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MemberEntity extends $ObjectTypeDefinition {
+export interface Assoc9411BraCniReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MemberEntity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc9411BraCniReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MemberEntity.ObjectSet;
-    props: MemberEntity.Props;
-    linksType: MemberEntity.Links;
-    strictProps: MemberEntity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MemberEntity';
-    description: 'A business, employer, or professional membership organization registered with CNI.';
-    displayName: 'Member Entity';
+    objectSet: Assoc9411BraCniReceipt.ObjectSet;
+    props: Assoc9411BraCniReceipt.Props;
+    linksType: Assoc9411BraCniReceipt.Links;
+    strictProps: Assoc9411BraCniReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411BraCniReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-BRA-CNI.';
+    displayName: 'ASSOC-9411-BRA-CNI Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface MemberEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcementRecords: $ObjectMetadata.Link<EnforcementRecord, true>;
-      obligations: $ObjectMetadata.Link<ComplianceObligation, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411BraCniSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Cnpj'
+       *   display name: 'CanonicalTargetId'
        */
-      cnpj: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface MemberEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface MemberEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JoinedDate'
+       *   display name: 'OntologyVerificationState'
        */
-      joinedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'ReceiptId'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'RepositoryAnchorId'
        */
-      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorCode'
+       *   display name: 'RootCid'
        */
-      sectorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface MemberEntity extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MemberEntity';
+    rid: 'ri.Assoc9411BraCniReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MemberEntity = {
+export const Assoc9411BraCniReceipt = {
   type: 'object',
-  apiName: 'MemberEntity',
+  apiName: 'Assoc9411BraCniReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MemberEntity',
+    rid: 'ri.Assoc9411BraCniReceipt',
   },
-} satisfies MemberEntity & { internalDoNotUseMetadata: { rid: string } } as MemberEntity;
+} satisfies Assoc9411BraCniReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411BraCniReceipt;
